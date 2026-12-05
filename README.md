@@ -72,3 +72,7 @@ Contributions and reproducible bug reports are welcome. See CONTRIBUTING.md and 
 ## PDF Desk Tools
 
 [PDF Desk Tools](pdf-tools/) includes local PDF merging, page extraction/reordering, rotation, text export and simple AcroForm text-field inspection and filling. Source and tests were verified locally before publication; consult the documented limitations.
+
+## Office Survival Kit
+
+[Office Survival Kit](office-survival-kit/) — eleven local utilities for spreadsheets, document organization, reconciliation, email checks, sampling, workload planning and spending analysis. Humor in the names, practical checks in the code. Twenty unit tests passed locally before the initial publication.
