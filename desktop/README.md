@@ -1,8 +1,8 @@
 # Office Desk — free Windows accounting, Excel and PDF tools
 
-[**Download Windows app (.exe) — all 24 actions**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/OfficeDesk-Windows-x64.exe) · [Release details / SHA-256](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.1.0) · [Choose any tool](../TOOL-FINDER.md) · [Interactive beginner guide (.html)](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/learn-github.html)
+[**Download Windows app (.exe) — all 24 actions**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.2.0/OfficeDesk-Windows-x64.exe) · [Release details / SHA-256](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.2.0) · [Choose any tool](../TOOL-FINDER.md) · [Interactive beginner guide (.html)](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.2.0/learn-github.html)
 
-**No coding or separate Python installation required.** Open Office Desk, choose the relevant tool and follow the file-picker instructions. Windows x64; unsigned experimental release. [Verified Windows build](https://github.com/jujarmerchant-hub/audit-csv-checks/actions/runs/47550297542).
+**No coding or separate Python installation required.** Open Office Desk, choose the relevant tool and follow the file-picker instructions. Windows x64; unsigned experimental release. [Verified Windows build](https://github.com/jujarmerchant-hub/audit-csv-checks/actions/runs/47553146062).
 
 **Download once. Double-click. Choose a tool.**
 
@@ -10,9 +10,9 @@ Office Desk is a portable graphical application for Windows x64, designed for pe
 
 ## Windows download
 
-[View Windows release and download assets](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.1.0) · [All releases](https://github.com/jujarmerchant-hub/audit-csv-checks/releases) · [Windows build results](https://github.com/jujarmerchant-hub/audit-csv-checks/actions)
+[View Windows release and download assets](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.2.0) · [All releases](https://github.com/jujarmerchant-hub/audit-csv-checks/releases) · [Windows build results](https://github.com/jujarmerchant-hub/audit-csv-checks/actions)
 
-The first release has passed the Windows backend tests, source GUI startup and packaged executable startup checks.
+Version 0.2.0 passed all four backend test suites, source GUI startup and packaged executable startup checks. This version adds searchable navigation, clearer reports, copy and save actions, multi-file ordering, and scrollable inputs and results.
 
 ## Use on Windows
 

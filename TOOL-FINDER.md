@@ -1,8 +1,8 @@
 # Choose a tool — no coding required
 
-[**Download Office Desk for Windows x64 (.exe)**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/OfficeDesk-Windows-x64.exe) · [Official release and checksums](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.1.0) · [Interactive beginner tutorial (.html)](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/learn-github.html)
+[**Download Office Desk for Windows x64 (.exe)**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.2.0/OfficeDesk-Windows-x64.exe) · [Official release and checksums](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.2.0) · [Interactive beginner tutorial (.html)](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.2.0/learn-github.html)
 
-One download includes all 24 actions across the 22 public utilities, including every Office Survival Kit project. Double-click the portable app, select a tool in the left navigation, supply your inputs and click **Run selected tool**. For file-producing tools, choose a new output filename. For on-screen reports, use **Save report as text** if you want a copy. No separate Python installation is required.
+One download includes all 24 actions across the 22 public utilities, including every Office Survival Kit project. Double-click the portable app, select a tool in the left navigation, supply your inputs and click **2 Run tool**. For file-producing tools, choose a new output filename. For on-screen reports, use **Save report as text** if you want a copy. No separate Python installation is required.
 
 ## Every tool in the app
 
@@ -43,6 +43,6 @@ The [sample-inputs folder](sample-inputs/) contains small synthetic CSVs and a s
 
 ## Before you rely on a result
 
-The Windows release passed all four backend test suites, a source GUI smoke test and a packaged startup smoke test. [Build evidence](https://github.com/jujarmerchant-hub/audit-csv-checks/actions/runs/47550297542). These checks do not replace full manual testing on individual Windows computers. The executable is unsigned; follow Windows and workplace security policies, and do not disable protections. Windows x64 only. Use trusted inputs, keep originals and check the tool's documented limitations.
+The Windows release passed all four backend test suites, a source GUI smoke test and a packaged startup smoke test. [Build evidence](https://github.com/jujarmerchant-hub/audit-csv-checks/actions/runs/47553146062). These checks do not replace full manual testing on individual Windows computers. The executable is unsigned; follow Windows and workplace security policies, and do not disable protections. Windows x64 only. Use trusted inputs, keep originals and check the tool's documented limitations.
 
 [Full beginner guide](START-HERE.md) · [All source code](README.md) · [Report a problem](https://github.com/jujarmerchant-hub/audit-csv-checks/issues)

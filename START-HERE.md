@@ -1,8 +1,8 @@
 # GitHub for absolute beginners
 
-[**Download Windows app (.exe) — all 24 actions**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/OfficeDesk-Windows-x64.exe) · [Release details / SHA-256](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.1.0) · [Choose any tool](TOOL-FINDER.md) · [Interactive beginner guide (.html)](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/learn-github.html)
+[**Download Windows app (.exe) — all 24 actions**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.2.0/OfficeDesk-Windows-x64.exe) · [Release details / SHA-256](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.2.0) · [Choose any tool](TOOL-FINDER.md) · [Interactive beginner guide (.html)](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.2.0/learn-github.html)
 
-**No coding or separate Python installation required.** Open Office Desk, choose the relevant tool and follow the file-picker instructions. Windows x64; unsigned experimental release. [Verified Windows build](https://github.com/jujarmerchant-hub/audit-csv-checks/actions/runs/47550297542).
+**No coding or separate Python installation required.** Open Office Desk, choose the relevant tool and follow the file-picker instructions. Windows x64; unsigned experimental release. [Verified Windows build](https://github.com/jujarmerchant-hub/audit-csv-checks/actions/runs/47553146062).
 
 **Welcome! You don't need to know how to code.**
 
@@ -14,11 +14,14 @@ If you came here because you need to merge Excel files, combine PDFs, fill a for
 
 | Step 1 — Download | Step 2 — Open | Step 3 — Use |
 | --- | --- | --- |
-| [Download the official Windows executable](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/OfficeDesk-Windows-x64.exe). | Download the portable .exe, then double-click it. No Python installation is required for the packaged app. | Choose a tool, select your files, choose a new output filename, and run. |
+| [Download the official Windows executable](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.2.0/OfficeDesk-Windows-x64.exe). | Download the portable .exe, then double-click it. No Python installation is required for the packaged app. | Choose a tool, select your files, choose a new output filename, and run. |
 
 The first Windows release is available. Download only from the official release. See the [developer/source route](GITHUB-BASICS.md) if you want to use Python instead.
 
 ## Find your tool
+
+[Download the searchable catalog HTML](https://github.com/jujarmerchant-hub/audit-csv-checks/raw/refs/heads/main/docs/office-desk.html), save it and open it in a browser. Search all 24 actions, filter by task and view each tool's inputs and outputs. The catalog is offline HTML, not a hosted app.
+
 
 <details>
 <summary><strong>I work with Excel files</strong></summary>
@@ -76,7 +79,7 @@ The first Windows release is available. Download only from the official release.
 2. In Office Desk, choose **Excel → Merge Excel files**.
 3. Click Browse and select the two files. Check the listed input order.
 4. Leave worksheet name blank to use the first tab, or type a common sheet name.
-5. Select a new output file, then click **Run selected tool**.
+5. Select a new output file, then click **2 Run tool**.
 6. Open the output in Excel and verify the rows and source filenames.
 
 The input must be a rectangular values-only table. Formulas, error cells and mismatched headers are rejected. Formatting and charts are not preserved. Start with copies and review the output.
