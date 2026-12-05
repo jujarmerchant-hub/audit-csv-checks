@@ -1,7 +1,12 @@
-# Office Desk — first experimental Windows release
+# Office Desk 0.2.0 — workflow and usability update
 
-Portable x64 Windows application for the existing accounting, Excel, PDF and office productivity utilities. Download the executable, double-click, select a tool and choose local files. No separate Python install.
+- Search all 24 actions by task or name; Ctrl+F focuses search.
+- More readable reports, with copy and save actions.
+- Confirm and reorder multi-file inputs before execution.
+- Scrollable input and output areas, larger readable controls and clearer three-step workflow.
+- Search is disabled while work is running, and navigation stays on the active tool.
+- No changes to accounting or document-processing algorithms.
 
-The build workflow runs the existing unit-test suites, constructs all GUI screens and smoke-tests the packaged application. It also includes SHA256 checksums and the interactive offline beginner guide.
+The Windows release is published only after the existing backend suites and expanded GUI startup checks pass. The application remains unsigned and experimental. Full manual Windows usability testing, accessibility auditing and code signing remain outstanding. Use trusted synthetic inputs first; review all outputs.
 
-This application is unsigned and early-stage; no full manual Windows usability testing or security certification is claimed. See desktop/README.md and individual tool documentation. Use trusted inputs, keep originals, and review results. Do not disable security controls. Third-party libraries retain their respective licenses.
+[Tool finder](../TOOL-FINDER.md) · [Beginner guide](../START-HERE.md)

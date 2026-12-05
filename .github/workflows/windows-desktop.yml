@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: office-desk-desktop-v0.1.0
+  group: office-desk-desktop-v0.2.0
   cancel-in-progress: false
 jobs:
   build:
@@ -71,8 +71,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view desktop-v0.1.0 >/dev/null 2>&1; then
+          if gh release view desktop-v0.2.0 >/dev/null 2>&1; then
             echo "Release already exists. Increment version for a new binary."
             exit 1
           fi
-          gh release create desktop-v0.1.0 release-assets/OfficeDesk-Windows-x64.exe release-assets/learn-github.html release-assets/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Office Desk v0.1.0 - Windows x64" --notes-file desktop/RELEASE-NOTES.md
+          gh release create desktop-v0.2.0 release-assets/OfficeDesk-Windows-x64.exe release-assets/learn-github.html release-assets/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Office Desk v0.2.0 - Windows x64" --notes-file desktop/RELEASE-NOTES.md

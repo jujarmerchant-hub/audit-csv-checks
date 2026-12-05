@@ -1,5 +1,6 @@
 """Office Desk: local file tools, with a Windows-friendly graphical interface."""
 import json
+import os
 import queue
 import sys
 import threading
@@ -80,7 +81,32 @@ def report_text(value):
         return 'Saved new file:\n' + str(value)
     if isinstance(value, str):
         return value
-    return json.dumps(value, indent=2, ensure_ascii=False, default=str)
+    def render(v, level=0):
+        pad = '  ' * level
+        if isinstance(v, dict):
+            if not v:
+                return [pad + 'No entries']
+            lines = []
+            for key, item in v.items():
+                label = str(key).replace('_', ' ').capitalize()
+                if isinstance(item, (dict, list, tuple)):
+                    lines.append(pad + label + ':')
+                    lines.extend(render(item, level + 1))
+                else:
+                    lines.append(pad + label + ': ' + str(item))
+            return lines
+        if isinstance(v, (list, tuple)):
+            if not v:
+                return [pad + 'No entries']
+            if all(not isinstance(x, (dict, list, tuple)) for x in v):
+                return [pad + ' | '.join(str(x) for x in v)]
+            lines = []
+            for i, item in enumerate(v, 1):
+                lines.append(pad + str(i) + '.')
+                lines.extend(render(item, level + 1))
+            return lines
+        return [pad + str(v)]
+    return '\n'.join(render(value))
 
 
 class App:
@@ -92,53 +118,115 @@ class App:
         self.controls = []
         self.current = None
         root.title('Office Desk | Free local tools')
-        root.geometry('990x760')
-        root.minsize(760, 620)
+        root.geometry('1100x780')
+        root.minsize(800, 600)
+        root.configure(background='#eef2f4')
         root.protocol('WM_DELETE_WINDOW', self.close)
         style = ttk.Style(root)
-        style.configure('Title.TLabel', font=('Segoe UI', 22, 'bold'))
-        style.configure('Heading.TLabel', font=('Segoe UI', 13, 'bold'))
+        style.theme_use('clam')
+        style.configure('.', font=('Segoe UI', 10), background='#eef2f4', foreground='#223342')
+        style.configure('Title.TLabel', font=('Segoe UI', 24, 'bold'), foreground='#173d43')
+        style.configure('Heading.TLabel', font=('Segoe UI', 16, 'bold'), foreground='#173d43')
+        style.configure('TButton', padding=(12, 7))
+        style.configure('Primary.TButton', background='#176458', foreground='white', padding=(16, 9))
+        style.map('Primary.TButton', background=[('disabled','#9ba9a7'),('active','#114d44')], foreground=[('disabled','#ffffff')])
+        style.configure('Treeview', rowheight=31, fieldbackground='#ffffff', background='#ffffff', borderwidth=0)
+        style.map('Treeview', background=[('selected','#d7e9e4')], foreground=[('selected','#123d35')])
+        style.configure('TEntry', padding=6)
         top = ttk.Frame(root, padding=16)
         top.pack(fill='x')
         ttk.Label(top, text='Office Desk', style='Title.TLabel').pack(anchor='w')
-        ttk.Label(top, text='Choose a tool, choose your files, save the result. No uploads or accounts.').pack(anchor='w')
+        ttk.Label(top, text='Excel, PDFs and everyday office work. All on your computer.').pack(anchor='w', pady=(3,0))
         body = ttk.Panedwindow(root, orient='horizontal')
         body.pack(fill='both', expand=True, padx=16, pady=(0, 8))
         nav = ttk.Frame(body, padding=8)
         body.add(nav, weight=1)
-        self.tree = ttk.Treeview(nav, show='tree', selectmode='browse', height=25)
-        scrollbar = ttk.Scrollbar(nav, orient='vertical', command=self.tree.yview)
+        ttk.Label(nav, text='Find a tool', style='Heading.TLabel').pack(anchor='w', pady=(0,7))
+        self.search = tk.StringVar()
+        self.search_entry = ttk.Entry(nav, textvariable=self.search)
+        self.search_entry.pack(fill='x', pady=(0,5))
+        self.search_entry.bind('<Escape>', lambda e:self.search.set(''))
+        ttk.Label(nav, text='Search by task or name. Esc clears.').pack(anchor='w', pady=(0,8))
+        tree_frame = ttk.Frame(nav)
+        tree_frame.pack(fill='both', expand=True)
+        self.tree = ttk.Treeview(tree_frame, show='tree', selectmode='browse', height=25)
+        scrollbar = ttk.Scrollbar(tree_frame, orient='vertical', command=self.tree.yview)
         self.tree.configure(yscrollcommand=scrollbar.set)
         self.tree.pack(side='left', fill='both', expand=True)
         scrollbar.pack(side='right', fill='y')
-        for category in dict.fromkeys(row[0] for row in self.tools):
-            parent = self.tree.insert('', 'end', text=category, open=True)
-            for i, row in enumerate(self.tools):
-                if row[0] == category:
-                    self.tree.insert(parent, 'end', iid=str(i), text=row[1])
+        self.populate_tools()
+        self.search.trace_add('write', lambda *_: self.populate_tools())
         self.tree.bind('<<TreeviewSelect>>', self.select)
+        root.bind('<Control-f>', lambda e:self.search_entry.focus_set())
         right = ttk.Frame(body, padding=12)
         body.add(right, weight=3)
         self.title = ttk.Label(right, text='Start here', style='Heading.TLabel')
         self.title.pack(anchor='w')
         self.description = ttk.Label(right, text='Select a tool on the left. Start with a small test file.', wraplength=480)
         self.description.pack(anchor='w', fill='x', pady=(4, 12))
-        self.form = ttk.Frame(right)
-        self.form.pack(fill='x')
+        ttk.Label(right, text='1  Choose inputs and options').pack(anchor='w', pady=(0,6))
+        form_area = ttk.Frame(right)
+        form_area.pack(fill='both', expand=True)
+        form_canvas = tk.Canvas(form_area, height=220, highlightthickness=0, background='#eef2f4')
+        form_scroll = ttk.Scrollbar(form_area, orient='vertical', command=form_canvas.yview)
+        form_canvas.configure(yscrollcommand=form_scroll.set)
+        form_scroll.pack(side='right', fill='y')
+        form_canvas.pack(side='left', fill='both', expand=True)
+        self.form = ttk.Frame(form_canvas)
+        form_window = form_canvas.create_window((0,0),window=self.form,anchor='nw')
+        self.form.bind('<Configure>',lambda e:form_canvas.configure(scrollregion=form_canvas.bbox('all')))
+        form_canvas.bind('<Configure>',lambda e:form_canvas.itemconfigure(form_window,width=e.width))
+        self.form_canvas = form_canvas
         self.form.columnconfigure(0, weight=1)
         actions = ttk.Frame(right)
         actions.pack(fill='x', pady=8)
-        self.run_button = ttk.Button(actions, text='Run selected tool', command=self.run, state='disabled')
+        self.run_button = ttk.Button(actions, text='2  Run tool', command=self.run, state='disabled', style='Primary.TButton')
         self.run_button.pack(side='left')
         self.save_button = ttk.Button(actions, text='Save report as text', command=self.save_report, state='disabled')
         self.save_button.pack(side='left', padx=8)
-        self.output = tk.Text(right, wrap='word', height=8, state='disabled')
-        self.output.pack(fill='both', expand=True)
+        self.copy_button = ttk.Button(actions, text='Copy report', command=self.copy_report, state='disabled')
+        self.copy_button.pack(side='left', padx=(0,8))
+        ttk.Label(right, text='3  Review the result').pack(anchor='w', pady=(4,6))
+        output_area = ttk.Frame(right)
+        output_area.pack(fill='both', expand=True)
+        self.output = tk.Text(output_area, wrap='word', height=8, state='disabled', bg='white', fg='#223342', relief='flat', padx=10, pady=8, font=('Segoe UI',10))
+        output_scroll = ttk.Scrollbar(output_area, orient='vertical', command=self.output.yview)
+        self.output.configure(yscrollcommand=output_scroll.set)
+        self.output.pack(side='left',fill='both', expand=True)
+        output_scroll.pack(side='right',fill='y')
         self.status = ttk.Label(root, text='Use trusted test files. Original files are not intentionally modified. Review every result.', padding=8, wraplength=900)
         self.status.pack(fill='x')
         root.after(100, self.poll)
         self.tree.selection_set('0')
         self.select()
+
+    def populate_tools(self):
+        if self.busy:
+            return
+        query = self.search.get().strip().casefold()
+        self.tree.delete(*self.tree.get_children())
+        matches = []
+        for category in dict.fromkeys(row[0] for row in self.tools):
+            rows = [(i,row) for i,row in enumerate(self.tools)
+                    if row[0] == category and all(term in ' '.join(row[:3]).casefold() for term in query.split())]
+            if not rows:
+                continue
+            parent = self.tree.insert('', 'end', text=category, open=True)
+            for i,row in rows:
+                self.tree.insert(parent, 'end', iid=str(i), text=row[1])
+                matches.append(str(i))
+        if not matches:
+            self.tree.insert('', 'end', text='No matching tools')
+        elif self.current is not None and str(self.current) in matches:
+            self.tree.selection_set(str(self.current))
+        else:
+            self.tree.selection_set(matches[0])
+            self.select()
+
+    def copy_report(self):
+        self.root.clipboard_clear()
+        self.root.clipboard_append(self.output.get('1.0','end-1c'))
+        self.status.config(text='Report copied. It may contain confidential data.')
 
     def close(self):
         if self.busy:
@@ -148,7 +236,11 @@ class App:
 
     def select(self, _event=None):
         selection = self.tree.selection()
-        if self.busy or not selection or not selection[0].isdigit():
+        if self.busy:
+            if self.current is not None and self.tree.exists(str(self.current)) and selection != (str(self.current),):
+                self.tree.selection_set(str(self.current))
+            return
+        if not selection or not selection[0].isdigit():
             return
         index = int(selection[0])
         if self.current == index:
@@ -160,6 +252,7 @@ class App:
         for child in self.form.winfo_children():
             child.destroy()
         self.controls = []
+        self.form_canvas.yview_moveto(0)
         for key, label, kind, default in fields:
             frame = ttk.Frame(self.form)
             frame.pack(fill='x', pady=3)
@@ -186,6 +279,7 @@ class App:
             self.controls.append((key, kind, getter))
         self.run_button.config(state='normal')
         self.save_button.config(state='disabled')
+        self.copy_button.config(state='disabled')
         self.show('Ready. Complete the fields above, then run the tool.')
 
     def browse(self, kind, state, var):
@@ -200,6 +294,8 @@ class App:
             value = filedialog.askdirectory(parent=self.root)
         elif kind.startswith('multi:'):
             value = filedialog.askopenfilenames(parent=self.root, filetypes=types)
+            if value:
+                value = self.order_files(list(value))
         elif kind.startswith('out:'):
             value = filedialog.asksaveasfilename(parent=self.root, filetypes=types, defaultextension='.'+ext)
             if value and Path(value).exists():
@@ -215,6 +311,44 @@ class App:
                 for key, field_kind, getter in self.controls:
                     if field_kind == 'form' and getter():
                         messagebox.showinfo('Form changed','Choose Enter values again before running.',parent=self.root)
+
+    def order_files(self, values):
+        dialog = tk.Toplevel(self.root)
+        dialog.title('Confirm file order')
+        dialog.geometry('650x350')
+        dialog.transient(self.root)
+        dialog.grab_set()
+        ttk.Label(dialog,text='The files will be processed from top to bottom. Use Up / Down to reorder.',wraplength=600).pack(padx=14,pady=12)
+        items = tk.Listbox(dialog,selectmode='browse',exportselection=False)
+        items.pack(fill='both',expand=True,padx=14)
+        for item in values:
+            items.insert('end',item)
+        if values:
+            items.selection_set(0)
+        result = []
+        def move(delta):
+            selected = items.curselection()
+            if not selected:
+                return
+            i = selected[0]
+            j = i + delta
+            if 0 <= j < len(values):
+                values[i],values[j] = values[j],values[i]
+                items.delete(0,'end')
+                for item in values:
+                    items.insert('end',item)
+                items.selection_set(j)
+        def accept():
+            result.extend(values)
+            dialog.destroy()
+        bar = ttk.Frame(dialog,padding=12)
+        bar.pack(fill='x')
+        ttk.Button(bar,text='Move up',command=lambda:move(-1)).pack(side='left')
+        ttk.Button(bar,text='Move down',command=lambda:move(1)).pack(side='left',padx=5)
+        ttk.Button(bar,text='Cancel',command=dialog.destroy).pack(side='right')
+        ttk.Button(bar,text='Use this order',command=accept,style='Primary.TButton').pack(side='right',padx=5)
+        self.root.wait_window(dialog)
+        return result
 
     def enter_form(self, state, var):
         import pdf_tools
@@ -285,6 +419,8 @@ class App:
         self.busy = True
         self.run_button.config(state='disabled')
         self.save_button.config(state='disabled')
+        self.copy_button.config(state='disabled')
+        self.search_entry.config(state='disabled')
         self.status.config(text='Working locally...')
         self.show('Working...')
         def work():
@@ -304,6 +440,8 @@ class App:
             self.show(text if ok else 'Unable to finish:\n'+text)
             self.status.config(text='Finished. Review the result before relying on it.' if ok else 'Check your inputs and try again.')
             self.run_button.config(state='normal')
+            self.search_entry.config(state='normal')
+            self.copy_button.config(state='normal' if ok else 'disabled')
             self.save_button.config(state='normal' if ok else 'disabled')
         self.root.after(100,self.poll)
 
@@ -327,6 +465,12 @@ def smoke_test():
         app.select()
         root.update_idletasks()
         assert app.current == index and app.controls
+    app.search.set('Corporate Translator')
+    root.update_idletasks()
+    assert app.current == 20
+    app.search.set('')
+    assert 'Passed: True' in report_text({'passed':True})
+    assert 'No entries' in report_text([])
     root.destroy()
 
 
