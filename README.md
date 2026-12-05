@@ -1,8 +1,12 @@
 # Audit CSV Checks
 
-**New to GitHub or Python?** [Start here: step-by-step instructions for absolute beginners](START-HERE.md). Learn how to download the project and merge your first Excel files.
+**Looking for a free Excel merger, PDF merger, PDF form filler or accounting utility for Windows?**
 
-Small, dependency-free Python toolkit for checking normalized accounting CSV exports locally. Designed for developers, accounting learners and analysts who need transparent, repeatable checks without uploading data to a service.
+[**Start here — no coding experience needed**](START-HERE.md) · [**Windows desktop app and download status**](desktop/) · [**Releases**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases)
+
+Office Desk brings the Excel, PDF, accounting and Office Survival Kit tools into one graphical Windows app. A portable executable is built and released only after Windows automated tests and a packaged startup check pass. See [the download status and instructions](desktop/). The command-line source remains available for developers.
+
+The original Audit CSV Checks module is a small, dependency-free Python toolkit for checking normalized accounting CSV exports locally. Designed for developers, accounting learners and analysts who need transparent, repeatable checks without uploading data to a service.
 
 **Status:** Initial experimental release, v0.1.0. Not a substitute for professional judgment or audit procedures. No adoption or assurance claims are made.
 
