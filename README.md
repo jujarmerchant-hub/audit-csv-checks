@@ -64,3 +64,7 @@ Contributions and reproducible bug reports are welcome. See CONTRIBUTING.md and 
 - Additional reconciliation cases, including one-to-many matches.
 - Broader property-based and malformed CSV testing.
 - Usability improvements based on genuine external feedback.
+
+## Companion spreadsheet utilities
+
+[Excel Desk Tools](spreadsheet-tools/) provides five local XLSX utilities: merge, split, compare, clean and inventory. Includes a command-line interface, experimental desktop launcher and dedicated automated tests.
