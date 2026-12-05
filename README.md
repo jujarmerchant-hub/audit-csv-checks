@@ -1,5 +1,7 @@
 # Audit CSV Checks
 
+**New to GitHub or Python?** [Start here: step-by-step instructions for absolute beginners](START-HERE.md). Learn how to download the project and merge your first Excel files.
+
 Small, dependency-free Python toolkit for checking normalized accounting CSV exports locally. Designed for developers, accounting learners and analysts who need transparent, repeatable checks without uploading data to a service.
 
 **Status:** Initial experimental release, v0.1.0. Not a substitute for professional judgment or audit procedures. No adoption or assurance claims are made.
