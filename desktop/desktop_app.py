@@ -154,7 +154,6 @@ class App:
         self.tree.configure(yscrollcommand=scrollbar.set)
         self.tree.pack(side='left', fill='both', expand=True)
         scrollbar.pack(side='right', fill='y')
-        self.populate_tools()
         self.search.trace_add('write', lambda *_: self.populate_tools())
         self.tree.bind('<<TreeviewSelect>>', self.select)
         root.bind('<Control-f>', lambda e:self.search_entry.focus_set())
@@ -197,7 +196,7 @@ class App:
         self.status = ttk.Label(root, text='Use trusted test files. Original files are not intentionally modified. Review every result.', padding=8, wraplength=900)
         self.status.pack(fill='x')
         root.after(100, self.poll)
-        self.tree.selection_set('0')
+        self.populate_tools()
         self.select()
 
     def populate_tools(self):
