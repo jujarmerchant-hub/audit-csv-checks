@@ -1,0 +1,5 @@
+entry_id,line_id,account,debit,credit
+JE001,1,Cash,100,0
+JE001,2,Revenue,0,95
+JE002,1,Cash,10,0
+JE002,1,Cash,10,0

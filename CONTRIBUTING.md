@@ -1,0 +1,3 @@
+# Contributing
+
+Open an issue for significant changes before writing code. For bugs, provide a small synthetic CSV, the command, actual output and expected output. Never share real client or employer data. Keep changes focused and include tests. Run `python -m unittest discover -s tests -v` after installing the package locally. AI-assisted changes must be reviewed and understood by the contributor; disclose their use when relevant. Do not submit automated mass changes or fabricated examples of real usage. Be respectful and constructive. By submitting a change, you agree to license it under the repository's MIT license.
