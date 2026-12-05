@@ -1,5 +1,9 @@
 # GitHub for absolute beginners
 
+[**Download Windows app (.exe) — all 24 actions**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/OfficeDesk-Windows-x64.exe) · [Release details / SHA-256](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.1.0) · [Choose any tool](TOOL-FINDER.md) · [Interactive beginner guide (.html)](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/learn-github.html)
+
+**No coding or separate Python installation required.** Open Office Desk, choose the relevant tool and follow the file-picker instructions. Windows x64; unsigned experimental release. [Verified Windows build](https://github.com/jujarmerchant-hub/audit-csv-checks/actions/runs/47550297542).
+
 **Welcome! You don't need to know how to code.**
 
 If you came here because you need to merge Excel files, combine PDFs, fill a form or check a reconciliation, you're in the right place.
@@ -10,9 +14,9 @@ If you came here because you need to merge Excel files, combine PDFs, fill a for
 
 | Step 1 — Download | Step 2 — Open | Step 3 — Use |
 | --- | --- | --- |
-| Visit [Windows download instructions](desktop/) and check that an executable release is available. | Download the portable .exe, then double-click it. No Python installation is required for the packaged app. | Choose a tool, select your files, choose a new output filename, and run. |
+| [Download the official Windows executable](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/OfficeDesk-Windows-x64.exe). | Download the portable .exe, then double-click it. No Python installation is required for the packaged app. | Choose a tool, select your files, choose a new output filename, and run. |
 
-If the Windows build hasn't been released yet, do not download unofficial copies. The [Releases page](https://github.com/jujarmerchant-hub/audit-csv-checks/releases) will list available releases. See the [developer/source route](GITHUB-BASICS.md) if you want to use Python instead.
+The first Windows release is available. Download only from the official release. See the [developer/source route](GITHUB-BASICS.md) if you want to use Python instead.
 
 ## Find your tool
 
@@ -98,7 +102,7 @@ Imagine saving Final.xlsx, Final-v2.xlsx and Final-FINAL-v7.xlsx. Git tracks tho
 <details>
 <summary>1. Do I need to install Python to run the packaged Windows executable?</summary>
 
-No. When the packaged release is available, the executable contains Python and its required libraries. The source-code version still needs Python.
+No. The packaged executable contains Python and its required libraries. The source-code version still needs Python.
 
 </details>
 

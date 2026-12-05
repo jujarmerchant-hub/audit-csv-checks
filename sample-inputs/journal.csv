@@ -1,0 +1,5 @@
+entry_id,line_id,account,debit,credit
+E1,1,Cash,100,0
+E1,2,Revenue,0,100
+E2,1,Expense,20,0
+E2,2,Cash,0,19

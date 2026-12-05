@@ -1,0 +1,4 @@
+task,due,hours,status
+Prepare report,2026-12-01,3,open
+Review report,2026-12-06,4,open
+Archive notes,2026-12-02,1,done

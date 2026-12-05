@@ -1,10 +1,34 @@
 # Office Survival Kit
 
+[**Download Windows app (.exe) — all 24 actions**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/OfficeDesk-Windows-x64.exe) · [Release details / SHA-256](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.1.0) · [Choose any tool](../TOOL-FINDER.md) · [Interactive beginner guide (.html)](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/learn-github.html)
+
+**No coding or separate Python installation required.** Open Office Desk, choose the relevant tool and follow the file-picker instructions. Windows x64; unsigned experimental release. [Verified Windows build](https://github.com/jujarmerchant-hub/audit-csv-checks/actions/runs/47550297542).
+
 **Serious tools for the absurdities of office life.**
 
 Eleven small, local Python utilities for accountants, analysts and anyone who has ever opened FINAL_FINAL_v7.xlsx. MIT licensed, independent, experimental software. No network service, account or AI API required.
 
-## Quick start
+## Windows: choose your funny tool
+
+All eleven projects are already included in the same executable. Select the exact menu entry below; JSON command arguments and Python are not needed for the graphical interface. Some tools still need a CSV or exported message JSON input.
+
+| Click in Office Desk | Input | Output |
+| --- | --- | --- |
+| **Audit & money → Trust Me, It Ties** | Two CSVs with id,amount and a tolerance | Unmatched items and amount differences |
+| **Audit & money → Ctrl Alt Audit** | CSV with unique id; sample count, seed, optional group column | Reproducible sample selection |
+| **Audit & money → Where Did My Money Go?** | CSV with date,merchant,category,amount | Category totals and possible recurring charges |
+| **Office survival → Excelorcist** | One .xlsx file | Hidden sheets, formula-risk flags and numeric constants |
+| **Office survival → Final Final V7** | A local folder | Identical file groups and version-like filenames; no deletion |
+| **Office survival → PDF Frankenstein** | One to twenty ordinary PDFs | Document pack with cover, bookmarks and eligible page numbers |
+| **Office survival → Spreadsheet Crime Scene** | Two .xlsx files | Changed cell values, formulas and worksheet names |
+| **Office survival → Corporate Translator** | Paste corporate jargon into the text box | Plain-English suggestions from the built-in dictionary |
+| **Office survival → The Attachment Police** | Paste draft email; list filenames and recipients | Potential missing attachments, placeholders and relative dates |
+| **Office survival → Deadline Denial** | CSV with task,due,hours,status; date and capacity | Overdue tasks and workload flags |
+| **Office survival → Reply All Survivor** | JSON export of messages with body and recipients | Repeated text, recipient-count and question flags |
+
+[Practice inputs for audit, expenses, deadlines and message analysis](../sample-inputs/) · [All 24 actions](../TOOL-FINDER.md)
+
+## Developer quick start (optional)
 
 Python 3.10+ is required. From this directory:
 

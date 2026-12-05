@@ -1,10 +1,14 @@
 # Audit CSV Checks
 
+[**Download Windows app (.exe) — all 24 actions**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/OfficeDesk-Windows-x64.exe) · [Release details / SHA-256](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.1.0) · [Choose any tool](TOOL-FINDER.md) · [Interactive beginner guide (.html)](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/learn-github.html)
+
+**No coding or separate Python installation required.** Open Office Desk, choose the relevant tool and follow the file-picker instructions. Windows x64; unsigned experimental release. [Verified Windows build](https://github.com/jujarmerchant-hub/audit-csv-checks/actions/runs/47550297542).
+
 **Looking for a free Excel merger, PDF merger, PDF form filler or accounting utility for Windows?**
 
 [**Start here — no coding experience needed**](START-HERE.md) · [**Windows desktop app and download status**](desktop/) · [**Releases**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases)
 
-Office Desk brings the Excel, PDF, accounting and Office Survival Kit tools into one graphical Windows app. A portable executable is built and released only after Windows automated tests and a packaged startup check pass. See [the download status and instructions](desktop/). The command-line source remains available for developers.
+Office Desk brings the Excel, PDF, accounting and Office Survival Kit tools into one graphical Windows app. The portable executable has been published after the Windows test and startup checks passed. See [the Windows instructions](desktop/). The command-line source remains available for developers.
 
 The original Audit CSV Checks module is a small, dependency-free Python toolkit for checking normalized accounting CSV exports locally. Designed for developers, accounting learners and analysts who need transparent, repeatable checks without uploading data to a service.
 

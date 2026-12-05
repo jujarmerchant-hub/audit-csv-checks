@@ -1,0 +1,15 @@
+[
+  {
+    "body": "Could you review the sample report?",
+    "recipients": [
+      "alex@example.test",
+      "sam@example.test"
+    ]
+  },
+  {
+    "body": "Could you review the sample report?",
+    "recipients": [
+      "alex@example.test"
+    ]
+  }
+]

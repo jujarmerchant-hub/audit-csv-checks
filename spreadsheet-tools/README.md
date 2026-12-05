@@ -1,5 +1,9 @@
 # Excel Desk Tools
 
+[**Download Windows app (.exe) — all 24 actions**](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/OfficeDesk-Windows-x64.exe) · [Release details / SHA-256](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/tag/desktop-v0.1.0) · [Choose any tool](../TOOL-FINDER.md) · [Interactive beginner guide (.html)](https://github.com/jujarmerchant-hub/audit-csv-checks/releases/download/desktop-v0.1.0/learn-github.html)
+
+**No coding or separate Python installation required.** Open Office Desk, choose the relevant tool and follow the file-picker instructions. Windows x64; unsigned experimental release. [Verified Windows build](https://github.com/jujarmerchant-hub/audit-csv-checks/actions/runs/47550297542).
+
 Five small, local utilities for accountants, analysts, students and anyone who handles repeated spreadsheet work. Early-stage, MIT-licensed, AI-assisted implementation; no user adoption claims.
 
 | Utility | What it does |
@@ -10,7 +14,7 @@ Five small, local utilities for accountants, analysts, students and anyone who h
 | [Clean a worksheet](#4-clean-a-worksheet) | Trim text, remove blank rows and optionally deduplicate |
 | [Workbook inventory](#5-workbook-inventory) | List tabs, visibility, populated cells, formula and error counts |
 
-## Start here
+## Developer setup (optional)
 
 Requires Python 3.10+ and openpyxl. In a terminal, from this folder:
 
